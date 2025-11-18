@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Sign-Up</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #4A90E2;
+      --secondary-color: #72D5FD;
+      --dark-text: #333333;
+      --light-text: #ffffff;
+      --border-color: #e0e0e0;
+      --input-bg: #f8faff;
+      --shadow-light: rgba(0, 0, 0, 0.08);
+      --shadow-hover: rgba(74, 144, 226, 0.2);
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: var(--input-bg);
+    }
+    .left-panel {
+      flex: 1;
+      background: url("pic4.jpg") no-repeat center center/cover;
+      color: var(--light-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: 5px 0 15px var(--shadow-light);
+    }
+    .left-panel h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .left-panel p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+      margin-bottom: 30px;
+      max-width: 450px;
+    }
+    .left-panel img {
+      max-width: 350px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .right-panel {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--light-text);
+      padding: 40px;
+    }
+    .signup-form {
+      background: var(--light-text);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px var(--shadow-light);
+      width: 100%;
+      max-width: 450px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--dark-text);
+      text-align: center;
+    }
+    .form-control {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+      background-color: var(--input-bg);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 8px var(--shadow-hover);
+    }
+    .btn-custom {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .btn-custom:hover {
+      background: #3a7acc;
+      transform: translateY(-3px);
+    }
+    .form-step {
+      display: none;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    .form-step.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .alt-login {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+    .alt-login a {
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .alt-login a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="left-panel">
+    <h1>Join Teacher Hub <i class="bi bi-person-badge-fill"></i></h1>
+    <p>Empower students with your knowledge, manage classes, and track progress seamlessly in one place.</p>
+    <img src="tea1.jpeg" alt="Teacher Illustration">
+  </div>
+
+  <div class="right-panel">
+    <div class="signup-form">
+      <h2>Teacher Sign-Up</h2>
+      <form id="teacherSignupForm" action="signup_process.php" method="post" enctype="multipart/form-data" novalidate>
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step1">
+          <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Full Name" required>
+          <input type="text" id="designation" name="designation" class="form-control" placeholder="Designation" required>
+          <select id="college" name="college" class="form-select" required>
+            <option value="">-- Select College --</option>
+            <option value="kongu.edu">Kongu Engineering College</option>
+            <option value="annauniv.edu">Anna University</option>
+            <option value="psgtech.ac.in">PSG College of Technology</option>
+          </select>
+          <input type="email" id="email" name="email" class="form-control" placeholder="name@college.edu" required>
+          <input type="password" id="password" name="password" class="form-control" placeholder="Password" required minlength="6">
+          <input type="number" id="contact" name="contact" class="form-control" placeholder="Contact Number" required minlength="10">
+          <button type="button" class="btn-custom" onclick="nextStep()">Next →</button>
+        </div>
+        <!-- STEP 2 -->
+        <div class="form-step" id="step2">
+          <input type="text" name="department" class="form-control" placeholder="Department" required>
+          <select id="section" class="form-select" name="section" required> <!-- ADDED name="section" -->
+              <option value="">-- Select Section --</option>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+              <option>F</option>
+            </select>
+          <input type="text" name="year" class="form-control" placeholder="Year" required>
+          <div class="mb-3">
+            <label class="form-label">Upload Profile Photo</label>
+            <input type="file" name="profile_photo" class="form-control" accept="image/*" required>
+          </div>
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn-custom" style="width:48%" onclick="prevStep()">← Back</button>
+            <button type="submit" class="btn-custom" style="width:48%">Sign Up Now</button>
+          </div>
+        </div>
+      </form>
+      <div class="alt-login">
+        Already have an account? <a href="tea_login.html">Log in here</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function nextStep() {
+      var step1Fields = document.querySelectorAll("#step1 [required]");
+      var valid = true;
+      step1Fields.forEach(function(field) {
+        if (!field.checkValidity()) {
+          field.classList.add('is-invalid');
+          field.reportValidity();
+          valid = false;
+        } else {
+          field.classList.remove('is-invalid');
+        }
+      });
+      if (valid) {
+        document.getElementById("step1").classList.remove("active");
+        document.getElementById("step2").classList.add("active");
+      }
+    }
+
+    function prevStep() {
+      document.getElementById("step2").classList.remove("active");
+      document.getElementById("step1").classList.add("active");
+    }
+
+    document.getElementById("teacherSignupForm").addEventListener("submit", function(e) {
+      var step2Fields = document.querySelectorAll("#step2 [required]");
+      var valid = true;
+      step2Fields.forEach(function(field) {
+        if (!field.checkValidity()) {
+          field.classList.add('is-invalid');
+          field.reportValidity();
+          valid = false;
+        } else {
+          field.classList.remove('is-invalid');
+        }
+      });
+      if (!valid) {
+        e.preventDefault();
+      }
+      // If valid, form will submit to signup_process.php
+    });
+  </script>
+</body>
+</html>

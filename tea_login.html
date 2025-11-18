@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Login - Creative Design</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #6a11cb;
+      --secondary-color: #2575fc;
+      --text-color: #333;
+      --light-text-color: #666;
+      --border-color: #e0e0e0;
+      --bg-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      --card-bg: #ffffff;
+      --focus-shadow: 0 0 0 0.25rem rgba(106,17,203,0.25);
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .background-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle { position: absolute; background-color: rgba(255,255,255,0.1); border-radius: 50%; animation: float 15s infinite ease-in-out;}
+    .particle:nth-child(1) { width: 30px; height: 30px; left: 10%; top: 20%; animation-duration: 10s; }
+    .particle:nth-child(2) { width: 50px; height: 50px; left: 70%; top: 50%; animation-duration: 12s; animation-delay: 2s;}
+    .particle:nth-child(3) { width: 20px; height: 20px; left: 40%; top: 80%; animation-duration: 15s; animation-delay: 4s;}
+    .particle:nth-child(4) { width: 60px; height: 60px; left: 20%; top: 60%; animation-duration: 11s; animation-delay: 1s;}
+    .particle:nth-child(5) { width: 40px; height: 40px; left: 85%; top: 10%; animation-duration: 13s; animation-delay: 3s;}
+    .particle:nth-child(6) { width: 25px; height: 25px; left: 5%; top: 90%; animation-duration: 16s; animation-delay: 5s;}
+    .particle:nth-child(7) { width: 35px; height: 35px; left: 90%; top: 70%; animation-duration: 14s; animation-delay: 2.5s;}
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+      100% { transform: translateY(0) rotate(360deg); opacity: 0.8; }
+    }
+    .login-container { position: relative; z-index: 1; }
+    .card {
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: none;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    h3 { font-weight: 700; margin-bottom: 30px; text-align: center; color: var(--primary-color); font-size: 2.2rem; }
+    .form-label { font-weight: 600; color: var(--light-text-color); margin-bottom: 8px; }
+    .form-control {
+      border-radius: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+      transition: all 0.3s ease;
+      color: var(--text-color);
+    }
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: var(--focus-shadow);
+      background-color: #f9f9f9;
+    }
+    .btn-primary-gradient {
+      background: var(--bg-gradient);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .btn-primary-gradient:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2);}
+    .forgot-password-link {display:block; text-align:right; margin-top:-10px; margin-bottom:20px; font-size:0.9rem; color: var(--secondary-color); text-decoration:none; font-weight:600;}
+    .forgot-password-link:hover { color: var(--primary-color); text-decoration: underline; }
+    .alert { margin-top:15px; font-size:0.95rem; padding:10px 15px; border-radius:8px; display:none;}
+    .text-center.mt-4 a { color: var(--primary-color); font-weight:600; text-decoration:none; transition:color 0.3s;}
+    .text-center.mt-4 a:hover { color:#3a7acc; text-decoration:underline;}
+    .modal-content { border-radius: 14px; }
+  </style>
+</head>
+<body>
+    <!-- Background particles -->
+  <div class="background-particles">
+    <div class="particle" style="left:10%; animation-delay:0s;"></div>
+    <div class="particle" style="left:30%; animation-delay:2s;"></div>
+    <div class="particle" style="left:50%; animation-delay:4s;"></div>
+    <div class="particle" style="left:70%; animation-delay:6s;"></div>
+    <div class="particle" style="left:90%; animation-delay:1s;"></div>
+  </div>
+
+  <div class="login-container">
+    <div class="card">
+      <h3 class="text-center mb-4">Welcome Back, Teacher!</h3>
+
+      <!-- ✅ Real Form Connected to PHP -->
+      <form id="teacherLoginForm" action="tea_login_process.php" method="POST">
+        <div class="mb-3">
+          <label for="emailInput" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="emailInput" name="email" required placeholder="Enter your email">
+        </div>
+
+        <div class="mb-3">
+          <label for="passwordInput" class="form-label">Password</label>
+          <input type="password" class="form-control" id="passwordInput" name="password" required placeholder="Enter your password">
+        </div>
+
+        <div id="loginMessage" class="alert" style="display:none;"></div>
+
+        <center>
+          <button type="submit" class="btn btn-primary-gradient mb-3">Login</button>
+        </center>
+      </form>
+
+      <p class="text-center mt-4">
+        New here? <a href="tea_signup.html">Create an Account</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Simple client-side validation before submitting to PHP
+    document.getElementById("teacherLoginForm").addEventListener("submit", function (event) {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+      const msg = document.getElementById("loginMessage");
+
+      msg.style.display = "none";
+      msg.classList.remove("alert-danger");
+
+      if (!email || !password) {
+        event.preventDefault();
+        msg.style.display = "block";
+        msg.classList.add("alert-danger");
+        msg.textContent = "❌ Please enter both email and password.";
+      }
+    });
+  </script>
+</body>
+</html>
